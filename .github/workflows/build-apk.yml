@@ -1,4 +1,3 @@
-
 name: Build MISHJA APK
 
 on:
@@ -30,14 +29,11 @@ jobs:
         with:
           gradle-version: '8.9'
 
-      - name: Extract project
-        run: unzip -q MISHJA_OS_Lite_06_Android_Project.zip -d project
-
       - name: Build APK
-        run: gradle -p project/MISHJA_OS_Lite_06 assembleDebug
+        run: gradle assembleDebug
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: MISHJA-OS-Lite-APK
-          path: project/MISHJA_OS_Lite_06/app/build/outputs/apk/debug/app-debug.apk
+          path: app/build/outputs/apk/debug/app-debug.apk
